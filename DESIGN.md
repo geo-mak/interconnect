@@ -12,7 +12,15 @@ From design perspective, components are **viewed** as **micro-servers** offering
 
 Interconnect defines its own conceptual **computing architecture** with a **control and coordination** core component that routes instructions to **specialized** processing elements and coordinates the interaction between them.
 
-Interconnect doesn't view programming as direct interaction with processing elements like the current **CPU-centric** architectures. Interconnect views programming as passing instructions and data to a **control and coordination** component to send instructions and data to **specialized** processing elements a with **unified memory-pool** scheme that enables data-sharing by sharing the memory that holds that data directly without copying.
+Interconnect defines the concept of **process** as procedure to do computation. A process as a concept is similar to the concept of **function**. Each process has a **logical model/specifications** and an **implementation** that conforms to the model.
+
+Interconnect defines the concept of **session** as **stateful** group of processes/functions. Interconnect's concept of sessions is similar to the concept of **threads**.
+
+From design perspective, interconnect's sessions/threads are **heterogeneous**. Each session at the service-level is a group of **heterogeneous** sessions/threads at the **hardware-level**. Data can be **shared** and **passed** between the **hardware-level** sessions/threads transparently following the **ownership model**, and all hardware-level sessions can be "joined" on the same stack.
+
+In simple terms, interconnect's model of computation is organized around **services**, and each instance of the service is a **heterogeneous session**, which consists of **hardware-sessions**. This model utilizes a **unified** **shared** memory model that follows the **ownership** model.
+
+Interconnect's model contrasts with the dominant **CPU-centric** model. The **CPU-centric** model is essentially divided into two parts, the **CPU** and the **I/O** devices. The CPU-centric model was designed to perform **all** computations on the **CPU**, and the **I/O** devices were supposed to **supply** the CPU with user-input for processing and as an output-targets to handle the processed data. Over the years, the same model was used to attach **specialized** processing elements such as GPUs, TPUs, encryption engines, media encoders/decoders..etc. The result is a bizarre and complicated model that is excessively **inefficient** and **unsafe**, because it involves doing privileged calls to a **collection of hacks** we usually refer to as the **operating system**, and doing a lot of dynamic compilation and buffering/copying using proprietary frameworks.
 
 Interconnect doesn't recognize the concept of "data structures" as independent entities in programming, and rejects the definition of programs as "algorithms + data structures".
 

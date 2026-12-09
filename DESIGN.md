@@ -10,7 +10,7 @@ Interconnect's design utilizes a **meta-system** that uses `server` as a univers
 
 From design perspective, components are **viewed** as **micro-servers** offering **services** that can be static, dynamic, local and remote.
 
-Interconnect's defines its own conceptual **computing architecture** with a **control and coordination** core component that routes instructions to **specialized** processing elements and coordinates the interaction between them.
+Interconnect defines its own conceptual **computing architecture** with a **control and coordination** core component that routes instructions to **specialized** processing elements and coordinates the interaction between them.
 
 Interconnect doesn't view programming as direct interaction with processing elements like the current **CPU-centric** architectures. Interconnect views programming as passing instructions and data to a **control and coordination** component to send instructions and data to **specialized** processing elements a with **unified memory-pool** scheme that enables data-sharing by sharing the memory that holds that data directly without copying.
 
@@ -18,11 +18,10 @@ Interconnect doesn't recognize the concept of "data structures" as independent e
 
 Data structures are **algorithmic** entities **by necessity**. Understanding data structures as algorithm-agnostic is **major fallacy**, and implies misunderstanding of the concept of algorithm itself, because organizing storage is **part** of implementing a solution (algorithm) to a problem.
 
-Data structures are viewed as **storage schemes** related to particular algorithms, and those algorithms could be a set of other smaller algorithms.
+Data structures are viewed as **storage schemes** related to particular algorithms, and those algorithms could be a set of other smaller algorithms. We usually refer to common schemes like hashmaps or linked lists as "data structures", but they are **algorithms** that require a **storage scheme**, and **can** be used in "larger" algorithms for the sake of the **reuse**, with whatever accompanied **tradeoffs** regarding strict fitness and efficient integration.
+
 Within the context of this project, the concept of "data structure" – if used – refers strictly to the **representation of data** in memory, or in other words, how the **data is structured** in memory.
 
-We usually refer to common schemes like hashmaps or linked lists as "data structures", but they are **algorithms** that require a **storage scheme**, and **can** be used in "larger" algorithms for the sake of the **reuse**, with whatever accompanied **tradeoffs** regarding strict fitness and efficient integration.
- 
 Components are encapsulation of algorithms at the implementation level.
 
 Interconnect's design favors variety of optimized components over common ones with complex configurations in general.

@@ -15,4 +15,6 @@ For details about the design's aspects, please refer to [DESIGN](DESIGN.md), whe
 
 For details about the specifications, please refer to [SPECS](SPECS.md), where the specifications' details are documented and updated regularly.
 
+For details about the implementation's guidelines, please refer to [IMPLEMENTATION](IMPLEMENTATION.md), where the implementation's details and guidelines are documented and updated regularly.
+
 For contribution's policies and guidelines, please refer to [CONTRIBUTION](CONTRIBUTION.md).

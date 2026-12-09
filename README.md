@@ -1,6 +1,6 @@
 # Interconnect
 
-High performance inter-process communication framework.
+High performance inter-systems communication framework.
 
 **Your** service is **your** protocol, and everything else is to make it work.
 

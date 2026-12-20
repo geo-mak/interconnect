@@ -12,15 +12,73 @@ From design perspective, components are **viewed** as **micro-servers** offering
 
 Interconnect defines its own conceptual **computing architecture** with a **control and coordination** core component that routes instructions to **specialized** processing elements and coordinates the interaction between them.
 
-Interconnect defines the concept of **process** as procedure to do computation. A process as a concept is similar to the concept of **function**. Each process has a **logical model/specifications** and an **implementation** that conforms to the model.
+Interconnect defines the concept of **process** as an encapsulation of computational operations. A process as a concept is similar to the concept of **function**. Each process has a **logical model/specifications** and an **implementation** that conforms to the model.
 
-Interconnect defines the concept of **session** as **stateful** group of processes/functions. Interconnect's concept of sessions is similar to the concept of **threads**.
+Interconnect defines the concept of **session** as **stateful** and **awaitable** (async) group of processes/functions. Interconnect's concept of sessions is similar to the concept of **threads**.
 
 From design perspective, interconnect's sessions/threads are **heterogeneous**. Each session at the service-level is a group of **heterogeneous** sessions/threads at the **hardware-level**. Data can be **shared** and **passed** between the **hardware-level** sessions/threads transparently following the **ownership model**, and all hardware-level sessions can be "joined" on the same stack.
 
-In simple terms, interconnect's model of computation is organized around **services**, and each instance of the service is a **heterogeneous session**, which consists of **hardware-sessions**. This model utilizes a **unified** **shared** memory model that follows the **ownership** model.
+In simple terms, interconnect's model of computation is organized around **services**, and each instance of the service is a **heterogeneous session**, which consists of awaitable **hardware-sessions**.
 
-Interconnect's model contrasts with the dominant **CPU-centric** model. The **CPU-centric** model is essentially divided into two parts, the **CPU** and the **I/O** devices. The CPU-centric model was designed to perform **all** computations on the **CPU**, and the **I/O** devices were supposed to **supply** the CPU with user-input for processing and as an output-targets to handle the processed data. Over the years, the same model was used to attach **specialized** processing elements such as GPUs, TPUs, encryption engines, media encoders/decoders..etc. The result is a bizarre and complicated model that is excessively **inefficient** and **unsafe**, because it involves doing privileged calls to a **collection of hacks** we usually refer to as the **operating system**, and doing a lot of dynamic compilation and buffering/copying using proprietary frameworks.
+Interconnect's model defines **two** types of memory, a **working memory**, and an **archival memory**. The working memory stores the data required for an active processing session(s), including the session's state, while the archival memory is concerned with the long-term storage of data regardless of its relevance to the active session(s). Each processing element can have a **private** working memory local to its structure, and all processing elements share a **publicly accessible** working memory at different levels of locality.
+
+Interconnect's model contrasts with the dominant **CPU-centric** model. The **CPU-centric** model is essentially divided into two parts, the **CPU** and the **I/O** devices. The CPU-centric model was designed to perform **all** computations on the **CPU**, and the **I/O** devices were supposed to **supply** the CPU with user-input for processing and as an output-targets to handle the processed data. Over the years, the same model was used to attach **specialized** processing elements such as GPUs, TPUs, encryption engines, media encoders/decoders..etc. The result is a bizarre and complicated model that is excessively **inefficient** and **unsafe**.
+
+The following rust-like code helps with better understanding the model from programming perspective:
+
+```rust
+
+use tensor::Tensor;
+
+// Globals are local to the service's instance and shared between all of its sessions.
+const GLOBAL_VALUE: u8 = 2;
+
+// Device-specific instructions will be generated.
+process add(a: u8, b: u8) -> u8 {
+    a + b
+}
+
+session main() {
+    // Definition of some interconnect's data.
+    let a: u8 = 1;
+    let b: u8 = 2;
+    
+    // Session is closure-like type that acts as a processor's/device's context.
+    // 
+    // All calls inside a session must execute operations supported by that processor/device.
+    // 
+    // Device-specific operations/instruction-set are transparent to compilers.
+    // 
+    // Ideally, awaiting is coordinated by the hardware (more on the the extension-framework later).
+    // 
+    // A compile-error will be emitted if the processor doesn't support the operation(s).
+    // 
+    // Compilers would have full visibility of all operations and transformations, and 
+    // will be able to optimize across the board, or more accurately, across the chip(s)!.
+    let generic_alu_session = processors::general::session();
+
+    let generic_alu_result = generic_alu_session {
+        // Data moved to this session.
+        let result = add(a , b);
+        result * GLOBAL_VALUE
+    }.await
+
+    let gpu_session = processors::gpu::session();
+
+    let gpu_result = gpu_session {
+        // All calls will use the processor's native operations, in sense that,
+        // memory allocation and initialization may be done on the device-local working memory, or
+        // if it is small, the device will request a block from the main working memory.
+        let tensor = Tensor::from_slice([2, 3, 1], &[1, 2, 3, 4, 5, 6]);
+        tensor * generic_alu_result
+    }.await
+
+    // The same mechanism applies to all available processors: data-types which can be passed either as owned or as references to device-specific sessions.
+
+    // All sessions are terminated here.
+}
+
+```
 
 Interconnect doesn't recognize the concept of "data structures" as independent entities in programming, and rejects the definition of programs as "algorithms + data structures".
 

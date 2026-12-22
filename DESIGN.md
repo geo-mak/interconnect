@@ -24,6 +24,8 @@ Interconnect's model defines **two** types of memory, a **working memory**, and 
 
 Interconnect's model contrasts with the dominant **CPU-centric** model. The **CPU-centric** model is essentially divided into two parts, the **CPU** and the **I/O** devices. The CPU-centric model was designed to perform **all** computations on the **CPU**, and the **I/O** devices were supposed to **supply** the CPU with user-input for processing and as an output-targets to handle the processed data. Over the years, the same model was used to attach **specialized** processing elements such as GPUs, TPUs, encryption engines, media encoders/decoders..etc. The result is a bizarre and complicated model that is excessively **inefficient** and **unsafe**.
 
+Interconnect's model considers all devices to be **processors** that shall expose their micro-operations/instructions to **compilers** directly instead of relying on intermediate mechanisms like the **device-driver** via the so-called **operating systems**. Interconnect's model views the need for an operating systems (e.g. kernels like linux, NT, XNU ..etc.) as strong sign of **design defects** in general with some exceptions like implementing some management facilities as **privileged** software. These exceptions are refereed to as the **operating-extensions**, because they are considered as a way to **extend** the hardware-capabilities, but **not** as an **architectural necessity**.
+
 The following rust-like code helps with better understanding the model from programming perspective:
 
 ```rust
